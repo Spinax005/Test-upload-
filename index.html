@@ -10,19 +10,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream: #efe6c2;
-      --cream-soft: #f5eed1;
-      --cream-card: #f7f1d9;
-      --espresso: #1a130c;
-      --espresso-soft: #241b12;
-      --crimson: #7e2110;
-      --crimson-dark: #63190c;
+      --cream: #ece3c2;
+      --cream-soft: #f1ebd3;
+      --cream-card: #f1ebd3;
+      --espresso: #15120b;
+      --espresso-soft: #211a10;
+      --crimson: #7a1f0d;
+      --crimson-dark: #5e1709;
       --gold: #d5b26a;
-      --ink: #1e1812;
-      --ink-soft: #4e4437;
-      --ink-muted: #766855;
-      --rule: #d4c69a;
-      --rule-dark: #3b2f23;
+      --ink: #1c1505;
+      --ink-soft: #43392b;
+      --ink-muted: #6e614e;
+      --rule: #d0c39a;
+      --rule-dark: #34291e;
       --font-display: 'Newsreader', 'Cormorant Garamond', Georgia, serif;
       --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-mono: 'IBM Plex Mono', monospace;
@@ -904,6 +904,175 @@
         font-size: 40px;
       }
     }
+
+    /* Urgency Pop-up Modal */
+    .urgency-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(21, 18, 11, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .urgency-overlay.show {
+      display: flex;
+      animation: fadeInOverlay 0.25s ease-out;
+    }
+
+    @keyframes fadeInOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .urgency-modal {
+      background: var(--cream-soft);
+      border: 1px solid var(--rule);
+      border-top: 4px solid var(--crimson);
+      max-width: 440px;
+      width: 100%;
+      padding: 36px 30px 30px;
+      position: relative;
+      text-align: center;
+      box-shadow: 0 28px 70px rgba(21, 18, 11, 0.45);
+      animation: popInModal 0.28s ease-out;
+    }
+
+    @keyframes popInModal {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .urgency-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: none;
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 22px;
+      line-height: 1;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .urgency-close:hover {
+      color: var(--ink);
+    }
+
+    .urgency-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 10px;
+    }
+
+    .urgency-modal h3 {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .urgency-modal h3 em {
+      font-style: italic;
+      color: var(--crimson);
+    }
+
+    .urgency-modal p {
+      font-size: 15px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .urgency-timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--espresso);
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      padding: 8px 16px;
+      margin-bottom: 22px;
+      border-radius: 2px;
+    }
+
+    .urgency-modal .btn-crimson {
+      width: 100%;
+    }
+
+    .urgency-skip {
+      display: inline-block;
+      margin-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 2px;
+    }
+
+    .urgency-skip:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* Subtle Sticky Bar After Dismissing Pop-up */
+    .urgency-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--espresso);
+      border-top: 2px solid var(--crimson);
+      color: #f5eed1;
+      padding: 10px 20px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      z-index: 998;
+      box-shadow: 0 -8px 24px rgba(21, 18, 11, 0.28);
+    }
+
+    .urgency-bar.show {
+      display: flex;
+      animation: slideUpBar 0.25s ease-out;
+    }
+
+    @keyframes slideUpBar {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .urgency-bar-text {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: #e6dac0;
+    }
+
+    .urgency-bar-text strong {
+      color: var(--gold);
+    }
+
+    .urgency-bar .btn-crimson {
+      padding: 9px 18px;
+      font-size: 11px;
+    }
   </style>
 </head>
 <body>
@@ -1301,12 +1470,97 @@
     </div>
   </footer>
 
+  <!-- Urgency Pop-up -->
+  <div class="urgency-overlay" id="urgencyOverlay" role="dialog" aria-modal="true" aria-labelledby="urgencyTitle">
+    <div class="urgency-modal">
+      <button class="urgency-close" id="urgencyClose" type="button" aria-label="Close pop-up">×</button>
+      <div class="urgency-kicker">Wait — Before You Leave</div>
+      <h3 id="urgencyTitle">Lock in the <em>₦3,500</em> launch price.</h3>
+      <p>Twelve chapters, seven legal pathways, and a 30-day action plan — before the price returns to <span style="text-decoration: line-through;">₦7,000</span>.</p>
+      <div class="urgency-timer">
+        <span>OFFER ENDS IN</span>
+        <strong id="urgencyTimer">14:59</strong>
+      </div>
+      <a href="https://selar.com/nigeria_japa_handbook" class="btn btn-crimson">Get the handbook · ₦3,500 →</a>
+      <a href="#chapters" class="urgency-skip" id="urgencySkip">or see what's inside →</a>
+    </div>
+  </div>
+
+  <!-- Sticky Bottom Bar (appears after dismissing pop-up) -->
+  <div class="urgency-bar" id="urgencyBar">
+    <div class="urgency-bar-text">LAUNCH PRICE <strong>₦3,500</strong> · ENDS IN <strong id="urgencyBarTimer">14:59</strong></div>
+    <a href="https://selar.com/nigeria_japa_handbook" class="btn btn-crimson">Get it now →</a>
+  </div>
+
   <script>
     document.querySelectorAll('.faq-q').forEach(btn => {
       btn.addEventListener('click', () => {
         btn.closest('.faq-item').classList.toggle('open');
       });
     });
+
+    // Urgency Pop-up Logic (shows once per session, then reveals sticky bottom bar)
+    (function () {
+      const overlay = document.getElementById('urgencyOverlay');
+      const closeBtn = document.getElementById('urgencyClose');
+      const skipLink = document.getElementById('urgencySkip');
+      const timerEl = document.getElementById('urgencyTimer');
+      const bar = document.getElementById('urgencyBar');
+      const barTimerEl = document.getElementById('urgencyBarTimer');
+      const KEY = 'japa_urgency_shown';
+
+      let seconds = 14 * 60 + 59;
+      let timerStarted = false;
+
+      function startTimer() {
+        if (timerStarted) return;
+        timerStarted = true;
+        setInterval(() => {
+          if (seconds <= 0) return;
+          seconds--;
+          const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+          const s = String(seconds % 60).padStart(2, '0');
+          const formatted = `${m}:${s}`;
+          timerEl.textContent = formatted;
+          barTimerEl.textContent = formatted;
+        }, 1000);
+      }
+
+      function showModal() {
+        if (sessionStorage.getItem(KEY)) return;
+        sessionStorage.setItem(KEY, '1');
+        overlay.classList.add('show');
+        startTimer();
+      }
+
+      function hideModal() {
+        overlay.classList.remove('show');
+        bar.classList.add('show');
+      }
+
+      // If they already dismissed it earlier in this session, keep the subtle bar visible
+      if (sessionStorage.getItem(KEY)) {
+        bar.classList.add('show');
+        startTimer();
+      }
+
+      // Show after 12 seconds on mobile & desktop
+      setTimeout(showModal, 12000);
+
+      // Show on desktop exit-intent
+      document.addEventListener('mouseleave', (e) => {
+        if (e.clientY <= 0) showModal();
+      });
+
+      closeBtn.addEventListener('click', hideModal);
+      skipLink.addEventListener('click', hideModal);
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) hideModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') hideModal();
+      });
+    })();
   </script>
 </body>
 </html>
